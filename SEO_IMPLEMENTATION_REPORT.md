@@ -77,7 +77,7 @@
 
 ## 5. Heading Structure Improvements
 - **Homepage (`/`)**:
-  - `H1`: `Self-Catering Accommodation in Victoria Falls`
+  - `H1`: `Come for the Falls. Stay somewhere worth coming home to.` (original brand hero headline preserved per client preference; keyword targets carried by SEO title, meta description, and section `H2` headings)
   - `H2` sections: `Discover Our Victoria Falls Holiday Apartments` (`ApartmentsPreview`), `Family-Friendly Accommodation With Space for Everyone` (`TheStay` / `WhereToStay`), `Stay Longer With Our Accommodation Specials` (`OffersPreview`), `Know where you’re going.` (`Location`), `Experience the Best of Victoria Falls` (`VictoriaFallsExtras`), `What our guests say` (`Proof`), `A few practical things, settled.` (`FAQ`), `Book Your Victoria Falls Getaway` (`FinalCTA`).
 - **Key landing pages**: Updated `H1` headings on `/apartments`, `/offers`, `/offers/december-accommodation-special`, `/transfers`, `/experiences`, `/family-group-accommodation-victoria-falls`, `/corporate-stays-victoria-falls`, `/victoria-falls`, `/our-story`, `/faq`, and `/contact` to align cleanly with each page's target keyword while maintaining a single `H1` per page.
 
