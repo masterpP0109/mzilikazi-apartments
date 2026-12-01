@@ -5,6 +5,7 @@ import {
   AccommodationFallback,
 } from "@/components/ui/AccommodationCard";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { NIGHTLY_RATE_LABEL } from "@/lib/constants";
 
 export default function ApartmentsPreview() {
   return (
@@ -25,7 +26,7 @@ export default function ApartmentsPreview() {
           </div>
           <p className="form-note" style={{ marginTop: -8, marginBottom: 18 }}>
             Each apartment sleeps up to four guests in two bedrooms, with a full
-            kitchen, lounge, Wi-Fi, and air conditioning at US$130 per night.
+            kitchen, lounge, Wi-Fi, and air conditioning at {NIGHTLY_RATE_LABEL} per night.
           </p>
         </ScrollReveal>
 

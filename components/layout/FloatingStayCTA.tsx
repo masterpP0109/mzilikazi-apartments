@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { NIGHTLY_RATE_LABEL } from "@/lib/constants";
 
 export default function FloatingStayCTA() {
   const path = usePathname();
@@ -128,7 +129,7 @@ export default function FloatingStayCTA() {
       <div className="floating-stay-inner">
         <div className="floating-stay-details">
           <span className="floating-stay-rate">
-            From US$130 <small>/ night</small>
+            From {NIGHTLY_RATE_LABEL} <small>/ night</small>
           </span>
           <span className="floating-stay-caption">2-Bedroom Apartments</span>
         </div>

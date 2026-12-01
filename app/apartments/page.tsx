@@ -12,10 +12,11 @@ import {
 } from "@/components/ui/AccommodationCard";
 import FinalCTA from "@/components/home/FinalCTA";
 import { pageMetadata } from "@/lib/seo";
+import { NIGHTLY_RATE_LABEL } from "@/lib/constants";
 
 export const metadata = pageMetadata(
   "Two-Bedroom Self-Catering Apartments in Victoria Falls",
-  "Explore three spacious two-bedroom self-catering apartments in Victoria Falls at US$130 per night for up to four guests. Compare sleeping setups, bathrooms, and amenities.",
+  `Explore three spacious two-bedroom self-catering apartments in Victoria Falls at ${NIGHTLY_RATE_LABEL} per night for up to four guests. Compare sleeping setups, bathrooms, and amenities.`,
   "/apartments",
 );
 
@@ -31,7 +32,7 @@ export default function ApartmentsPage() {
         <p>
           Three two-bedroom apartments sleeping up to four guests each — with
           self-catering kitchens, air conditioning, Wi-Fi, and on-site parking
-          at US$130 per night.
+          at {NIGHTLY_RATE_LABEL} per night.
         </p>
       </PageIntro>
       <section

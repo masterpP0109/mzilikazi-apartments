@@ -1,4 +1,5 @@
 // Public data only. Populate nullable fields after client verification (CONTENT_GAPS.md).
+import { NIGHTLY_RATE_LABEL } from "./constants";
 export interface PropertyMedia {
   src: string;
   alt: string;
@@ -245,7 +246,7 @@ for (const apartment of accommodations) {
   apartment.kitchen = ["Fully equipped kitchen", "Microwave"];
   apartment.included = ["Cleaner provided", "Wi-Fi", "Air conditioning", "Fully equipped kitchen", "Washing machine"];
   apartment.idealFor = ["Families", "Groups of up to four", "Self-catering stays"];
-  apartment.rate = "US$130 per apartment per night.";
+  apartment.rate = `${NIGHTLY_RATE_LABEL} per apartment per night.`;
   apartment.policies = [
     { label: "Check-in", value: "2 PM." },
     { label: "Check-out", value: "11 AM." },

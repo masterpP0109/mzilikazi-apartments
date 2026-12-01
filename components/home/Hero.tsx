@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Container, Eyebrow } from "@/components/ui/Editorial";
-import { whatsappUrl } from "@/lib/constants";
+import { whatsappUrl, NIGHTLY_RATE_LABEL } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
 
 const HERO_IMAGE =
@@ -40,8 +40,8 @@ export default function Hero() {
               <em>Stay somewhere worth coming home to.</em>
             </h1>
             <p className="hero-copy">
-              Two-bedroom self-catering apartments for up to four guests. From
-              US$130 per apartment per night.
+              Two-bedroom self-catering apartments for up to four guests. From{" "}
+              {NIGHTLY_RATE_LABEL} per apartment per night.
             </p>
             <div className="actions hero-actions">
               <Link className="button button-primary" href="/contact">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ImageFrame, TextLink } from "./Editorial";
 import { isPublicMedia, type Accommodation, type PropertyMedia } from "@/lib/property";
+import { NIGHTLY_RATE_LABEL } from "@/lib/constants";
 
 export function AccommodationFacts({
   apartment: a,
@@ -67,7 +68,7 @@ export function AccommodationCard({
           )}
           {a.rate && (
             <p className="accommodation-card-price">
-              <strong>US$130 / night</strong>{" "}
+              <strong>{NIGHTLY_RATE_LABEL} / night</strong>{" "}
               <span>per apartment</span>
             </p>
           )}

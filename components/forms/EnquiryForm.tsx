@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { enquirySchema, type EnquiryValues } from "@/lib/enquiry";
-import { SITE_NAME, whatsappUrl } from "@/lib/constants";
+import { SITE_NAME, whatsappUrl, NIGHTLY_RATE_LABEL } from "@/lib/constants";
 import { publishedAccommodations } from "@/lib/property";
 import { trackEvent } from "@/lib/analytics";
 
@@ -379,7 +379,7 @@ export default function EnquiryForm({
             (a) =>
               a.name && (
                 <option key={a.slug} value={a.name}>
-                  {a.name} — US$130/night
+                  {a.name} — {NIGHTLY_RATE_LABEL}/night
                 </option>
               ),
           )}

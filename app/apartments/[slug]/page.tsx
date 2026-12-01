@@ -10,7 +10,7 @@ import { AddToTrip } from "@/components/trip/TripProvider";
 import Location from "@/components/home/Location";
 import Proof from "@/components/home/Proof";
 import { pageMetadata } from "@/lib/seo";
-import { whatsappUrl, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { whatsappUrl, SITE_NAME, SITE_URL, NIGHTLY_RATE_LABEL } from "@/lib/constants";
 
 const find = (slug: string) =>
   accommodations.find((a) => a.slug === slug || a.aliases.includes(slug));
@@ -30,7 +30,7 @@ export async function generateMetadata({
             ? `${a.name} — 2-Bedroom Suite in Victoria Falls`
             : "Accommodation enquiry",
           a.confirmed && a.description
-            ? `${a.description} US$130 per night for up to 4 guests.`
+            ? `${a.description} ${NIGHTLY_RATE_LABEL} per night for up to 4 guests.`
             : "Ask about accommodation options and current availability for your Victoria Falls stay.",
           `/apartments/${a.slug}`,
         ),
@@ -141,7 +141,7 @@ export default async function ApartmentPage({
             <p className="suite-hero-facts">
               {a.guests != null ? `${a.guests} guests` : ""}
               {a.bedrooms != null ? ` · ${a.bedrooms} bedrooms` : ""}
-              {a.rate ? ` · US$130 / night per apartment` : ""}
+              {a.rate ? ` · ${NIGHTLY_RATE_LABEL} / night per apartment` : ""}
             </p>
           </>
         ) : (
@@ -237,7 +237,7 @@ export default async function ApartmentPage({
               <div className="suite-sidebar-summary">
                 <p className="eyebrow">Nightly rate</p>
                 <p className="suite-sidebar-rate">
-                  <strong>US$130</strong> <span>/ night per apartment</span>
+                  <strong>{NIGHTLY_RATE_LABEL}</strong> <span>/ night per apartment</span>
                 </p>
                 <p className="form-note">
                   Up to 4 guests · Availability and final total are confirmed

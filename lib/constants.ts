@@ -26,6 +26,8 @@ export const CONTACT_WHATSAPP =
 export const CONTACT_ADDRESS = null;
 export const CHECK_IN_TIME = "2 PM";
 export const CHECK_OUT_TIME = "11 AM";
+export const NIGHTLY_RATE_USD = 150;
+export const NIGHTLY_RATE_LABEL = `US$${NIGHTLY_RATE_USD}`;
 export const DISTANCE_TO_FALLS = null;
 export const FOUNDING_YEAR = null;
 export function whatsappUrl(message = "") {
@@ -60,7 +62,7 @@ export const FAQ_ITEMS = [
   {
     question: "What is included in the rate and how can I pay?",
     answer:
-      "Each two-bedroom apartment is US$130 per night for up to four guests, including Wi-Fi, air conditioning, a fully equipped kitchen, washing machine, and a cleaner provided for your stay. We accept Mastercard, EcoCash, and cash.",
+      `Each two-bedroom apartment is ${NIGHTLY_RATE_LABEL} per night for up to four guests, including Wi-Fi, air conditioning, a fully equipped kitchen, washing machine, and a cleaner provided for your stay. We accept Mastercard, EcoCash, and cash.`,
   },
   {
     question: "Can you help arrange airport transfers and activities?",
