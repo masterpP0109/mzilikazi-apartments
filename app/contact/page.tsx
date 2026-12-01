@@ -3,11 +3,12 @@ import Contact from "@/components/home/Contact";
 import { PageIntro } from "@/components/ui/Editorial";
 import { propertyPhotos } from "@/lib/property";
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo-config";
 
 export const metadata = pageMetadata(
-  "Request availability & contact us",
-  "Request apartment availability, ask about current rates, or request transfers and local experiences at Mzilikazi Apartments in Victoria Falls.",
-  "/contact",
+  PAGE_SEO.contact.title,
+  PAGE_SEO.contact.description,
+  PAGE_SEO.contact.path,
 );
 
 export default async function ContactPage({
@@ -44,7 +45,7 @@ export default async function ContactPage({
             ? `Ask about ${experience.title}`
             : isExperienceEnquiry
               ? "Ask about another experience"
-              : "Request availability for your stay."
+              : "Book Mzilikazi Apartments in Victoria Falls"
         }
         media={experience?.media ?? propertyPhotos.exteriorFacade}
       >

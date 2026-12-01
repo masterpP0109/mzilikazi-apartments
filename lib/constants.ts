@@ -39,6 +39,7 @@ export function whatsappUrl(message = "") {
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Apartments", href: "/apartments" },
+  { label: "Offers", href: "/offers" },
   { label: "Experiences", href: "/experiences" },
   { label: "Transfers", href: "/transfers" },
   { label: "About Us", href: "/our-story" },

@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import { SITE_OG_IMAGE, SITE_NAME, SITE_URL } from "./constants";
+
+export interface PageMetadataOptions {
+  absoluteTitle?: boolean;
+  ogType?: "website" | "article";
+}
+
 export function pageMetadata(
   title: string,
   description: string,
   path: string,
+  options: PageMetadataOptions = {},
 ): Metadata {
+  const { absoluteTitle = false, ogType = "website" } = options;
+  const socialTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const socialImage = {
     url: new URL(SITE_OG_IMAGE.src, SITE_URL).href,
     width: SITE_OG_IMAGE.width,
@@ -13,11 +22,12 @@ export function pageMetadata(
   };
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: `${title} | ${SITE_NAME}`,
+      type: ogType,
+      title: socialTitle,
       description,
       url: path,
       siteName: SITE_NAME,
@@ -25,7 +35,7 @@ export function pageMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${SITE_NAME}`,
+      title: socialTitle,
       description,
       images: [socialImage],
     },

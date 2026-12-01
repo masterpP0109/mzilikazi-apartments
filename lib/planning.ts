@@ -287,8 +287,9 @@ export const guideArticles: GuideArticle[] = [
   {
     slug: "how-many-days",
     category: "Planning",
-    title: "How many days do I need?",
-    summary: "Give yourself time for the main outing and time to settle in.",
+    title: "How Many Days to Spend in Victoria Falls",
+    summary:
+      "Plan a 2-, 3-, or 4-day Victoria Falls itinerary with time for the Falls, wildlife, and relaxation.",
     sections: [
       {
         title: "Start with your wish list",
@@ -307,9 +308,9 @@ export const guideArticles: GuideArticle[] = [
   {
     slug: "budget",
     category: "Planning",
-    title: "How much should I budget?",
+    title: "How Much Does a Victoria Falls Holiday Cost?",
     summary:
-      "Build a budget from confirmed quotes, rather than one headline price.",
+      "Build a realistic Victoria Falls budget from confirmed apartment rates, transfers, meals, and activity quotes.",
     sections: [
       {
         title: "Separate your main costs",
@@ -371,9 +372,9 @@ export const guideArticles: GuideArticle[] = [
   {
     slug: "what-to-pack",
     category: "During Your Stay",
-    title: "What should I pack?",
+    title: "What to Pack for a Victoria Falls Holiday",
     summary:
-      "Pack for the outings you choose, with some room for slow days at home.",
+      "Pack smartly for Victoria Falls weather, rainforest spray, wildlife drives, and self-catering apartment stays.",
     sections: [
       {
         title: "Start with your itinerary",
@@ -393,8 +394,9 @@ export const guideArticles: GuideArticle[] = [
   {
     slug: "families",
     category: "Travel Styles",
-    title: "Victoria Falls with children",
-    summary: "A good family plan leaves space between the big moments.",
+    title: "Where to Stay in Victoria Falls With Your Family",
+    summary:
+      "Plan family accommodation in Victoria Falls with two-bedroom self-catering apartments and manageable daily outings.",
     sections: [
       {
         title: "Plan around your children",
@@ -576,6 +578,52 @@ export const guideArticles: GuideArticle[] = [
         paragraphs: [
           "Tell us the kind of meal you have in mind and ask for current restaurant ideas. Confirm bookings, dietary needs and transport with the venue or provider.",
           "Chef services and catering are not assumed to be included. Ask what can be arranged and request a separate quote where relevant.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "hotels-vs-self-catering-apartments",
+    category: "Planning",
+    title: "Hotels vs Self-Catering Apartments in Victoria Falls",
+    summary:
+      "Compare hotel rooms with two-bedroom self-catering holiday apartments in Victoria Falls for families, friends, and longer stays.",
+    sections: [
+      {
+        title: "Space and privacy for groups of up to four",
+        paragraphs: [
+          "Travelling with family or friends often means booking two separate hotel rooms. A private two-bedroom self-catering apartment keeps everyone together under one roof with separate bedrooms, a shared lounge, and a kitchen at one per-apartment nightly rate.",
+          "Having your own lounge and dining space also gives children room to unwind between outings while adults relax without feeling confined to a single bedroom.",
+        ],
+      },
+      {
+        title: "Flexible meals and everyday savings",
+        paragraphs: [
+          "Eating every meal at restaurants or hotel dining rooms quickly adds up over a multi-night stay. A fully equipped kitchen lets you prepare breakfasts, pack snacks for day trips, and dine out when you want to.",
+          "At Mzilikazi Apartments, each apartment also includes air conditioning, Wi-Fi, a washing machine, and a cleaner provided — combining home-like convenience with hosted local support.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "december-holiday-guide",
+    category: "Planning",
+    title: "Planning a December Holiday in Victoria Falls",
+    summary:
+      "What to expect in Victoria Falls during December and how to plan family accommodation, transfers, and festive activities early.",
+    sections: [
+      {
+        title: "Book family and group accommodation early",
+        paragraphs: [
+          "December is a popular festive travel period for families and groups visiting Victoria Falls from across Zimbabwe and abroad. Private two-bedroom holiday apartments are well suited to December breaks because up to four guests can share one suite comfortably.",
+          "Checking dates early helps secure your preferred sleeping layout and gives you time to coordinate airport pickups or longer multi-night stays.",
+        ],
+      },
+      {
+        title: "Balance warm summer days with relaxed downtime",
+        paragraphs: [
+          "Summer days in December are warm, making morning visits to the Falls or game drives and late-afternoon Zambezi sunset cruises especially comfortable, with air-conditioned apartment space for midday rest.",
+          "Check current December availability and ask about extended-stay options or Victoria Falls Airport (VFA) transfers when submitting your enquiry.",
         ],
       },
     ],

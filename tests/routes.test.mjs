@@ -57,8 +57,11 @@ test("all existing public routes render without unsupported public content", asy
   const routes = [
     "/",
     "/apartments",
+    "/apartments/mzilikazi-suite",
     "/apartments/lobengula-suite",
     "/apartments/nkulumane-suite",
+    "/offers",
+    "/offers/december-accommodation-special",
     "/experiences",
     "/experiences/chobe-day-trip",
     "/experiences/victoria-falls-tour",
@@ -87,6 +90,8 @@ test("all existing public routes render without unsupported public content", asy
       "adventure",
       "wildlife",
       "food",
+      "hotels-vs-self-catering-apartments",
+      "december-holiday-guide",
     ].map((s) => "/victoria-falls/" + s),
     "/contact",
     "/transfers",
@@ -148,6 +153,14 @@ test("unknown accommodation is a 404 and legacy aliases resolve to canonical pag
 
   const sitemap = await (await get("/sitemap.xml")).text();
   assert.doesNotMatch(sitemap, /zambezi-suite|family-suite|batoka-suite/);
+  for (const expectedPath of [
+    "/transfers",
+    "/offers",
+    "/offers/december-accommodation-special",
+    "/apartments/mzilikazi-suite",
+  ]) {
+    assert.ok(sitemap.includes(expectedPath), `sitemap missing ${expectedPath}`);
+  }
   assert.equal((await get("/robots.txt")).status, 200);
 });
 test("enquiry API rejects invalid submissions and never reports undelivered success", async () => {

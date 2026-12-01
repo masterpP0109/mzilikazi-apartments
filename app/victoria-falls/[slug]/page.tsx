@@ -3,6 +3,7 @@ import { guideArticles } from "@/lib/planning";
 import { PageIntro, Container, TextLink } from "@/components/ui/Editorial";
 import { propertyMedia } from "@/lib/property";
 import { pageMetadata } from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/constants";
 export function generateStaticParams() {
   return guideArticles.map((a) => ({ slug: a.slug }));
 }
@@ -14,7 +15,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const a = guideArticles.find((a) => a.slug === slug);
   return a
-    ? pageMetadata(a.title, a.summary, "/victoria-falls/" + slug)
+    ? pageMetadata(a.title, a.summary, "/victoria-falls/" + slug, {
+        ogType: "article",
+      })
     : { title: "Guide not found" };
 }
 export default async function GuideArticle({
@@ -25,8 +28,26 @@ export default async function GuideArticle({
   const { slug } = await params;
   const a = guideArticles.find((a) => a.slug === slug);
   if (!a) notFound();
+  const isDecember = slug === "december-holiday-guide";
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: a.title,
+            description: a.summary,
+            url: SITE_URL + "/victoria-falls/" + a.slug,
+            publisher: {
+              "@type": "LodgingBusiness",
+              name: SITE_NAME,
+              url: SITE_URL,
+            },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageIntro
         eyebrow={"Victoria Falls Guide · " + a.category}
         title={a.title}
@@ -59,6 +80,32 @@ export default async function GuideArticle({
                 </ul>
               </section>
             )}
+            <section className="guide-stay-links" aria-label="Accommodation and stay links">
+              <h2>Stay at Mzilikazi Apartments</h2>
+              <p>
+                Looking for private two-bedroom self-catering accommodation in
+                Victoria Falls? Explore our apartments, seasonal offers, and
+                transfer arrangements for your trip.
+              </p>
+              <div className="actions">
+                <TextLink href="/apartments">
+                  Explore two-bedroom apartments
+                </TextLink>
+                <TextLink
+                  href={
+                    isDecember
+                      ? "/offers/december-accommodation-special"
+                      : "/offers"
+                  }
+                >
+                  {isDecember
+                    ? "December accommodation specials"
+                    : "Accommodation specials & packages"}
+                </TextLink>
+                <TextLink href="/transfers">Airport transfers</TextLink>
+                <TextLink href="/contact">Request availability</TextLink>
+              </div>
+            </section>
             <div className="actions">
               <TextLink href="/plan">Make this part of your trip</TextLink>
               <TextLink href="/victoria-falls#guide">

@@ -1,4 +1,6 @@
 import ExperienceDetail from "@/components/ui/ExperienceDetail";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("The Boma Dinner","Learn about dinner, dance and drumming and plan your evening at The Boma.","/experiences/boma-dinner");
+import { EXPERIENCE_SEO } from "@/lib/seo-config";
+const seo = EXPERIENCE_SEO["boma-dinner"];
+export const metadata = pageMetadata(seo.title, seo.description, seo.path);
 export default function Page() { return <ExperienceDetail slug="boma-dinner" />; }

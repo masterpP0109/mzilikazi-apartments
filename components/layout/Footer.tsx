@@ -35,6 +35,10 @@ export default function Footer() {
           </nav>
           <nav aria-label="Plan your stay">
             <h2>Plan your stay</h2>
+            <Link href="/offers">Special Offers &amp; Packages</Link>
+            <Link href="/offers/december-accommodation-special">
+              December Accommodation Special
+            </Link>
             <Link href="/plan">Plan Your Stay</Link>
             <Link href="/victoria-falls">Victoria Falls Guide</Link>
             <Link href="/family-group-accommodation-victoria-falls">

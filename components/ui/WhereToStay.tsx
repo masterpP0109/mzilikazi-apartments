@@ -5,10 +5,16 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 
 interface WhereToStayProps {
   showOptions?: boolean;
+  eyebrow?: string;
+  heading?: string;
+  showFamilyLink?: boolean;
 }
 
 export default function WhereToStay({
   showOptions = true,
+  eyebrow = "Included in every apartment",
+  heading = "Everything you need for a comfortable stay.",
+  showFamilyLink = false,
 }: WhereToStayProps = {}) {
   return (
     <section
@@ -25,10 +31,8 @@ export default function WhereToStay({
               sizes="(max-width: 767px) 100vw, 45vw"
             />
             <div className="where-to-stay-copy">
-              <Eyebrow>Included in every apartment</Eyebrow>
-              <h2 id="where-to-stay-title">
-                Everything you need for a comfortable stay.
-              </h2>
+              <Eyebrow>{eyebrow}</Eyebrow>
+              <h2 id="where-to-stay-title">{heading}</h2>
               <p>
                 Settle into your own space with practical comforts for couples,
                 families, and groups of up to four guests.
@@ -67,6 +71,11 @@ export default function WhereToStay({
                   <Button href="/apartments#compare">Compare Apartments</Button>
                 ) : (
                   <Button href="/contact">Request Availability →</Button>
+                )}
+                {showFamilyLink && (
+                  <TextLink href="/family-group-accommodation-victoria-falls">
+                    Family &amp; group stays
+                  </TextLink>
                 )}
                 <TextLink href="/contact">Talk to Our Team</TextLink>
               </div>

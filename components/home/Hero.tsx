@@ -33,15 +33,16 @@ export default function Hero() {
       <Container>
         <div className="hero-top has-image">
           <div className="hero-copy-block">
-            <Eyebrow>Victoria Falls · Zimbabwe</Eyebrow>
+            <Eyebrow>Mzilikazi Apartments · Victoria Falls, Zimbabwe</Eyebrow>
             <h1 className="hero-heading">
-              Come for the Falls.
-              <br />
-              <em>Stay somewhere worth coming home to.</em>
+              Self-Catering Accommodation in{" "}
+              <em>Victoria Falls</em>
             </h1>
             <p className="hero-copy">
-              Two-bedroom self-catering apartments for up to four guests. From{" "}
-              {NIGHTLY_RATE_LABEL} per apartment per night.
+              Enjoy the comfort, privacy, and freedom of your own two-bedroom
+              holiday apartment for up to four guests. From {NIGHTLY_RATE_LABEL}{" "}
+              per apartment per night — ideal for families, friends, and small
+              groups.
             </p>
             <div className="actions hero-actions">
               <Link className="button button-primary" href="/contact">

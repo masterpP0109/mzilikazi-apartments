@@ -1,4 +1,6 @@
 import ExperienceDetail from "@/components/ui/ExperienceDetail";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("Zip Line","Understand a harnessed cable ride and what to check with the selected operator.","/experiences/zip-line");
+import { EXPERIENCE_SEO } from "@/lib/seo-config";
+const seo = EXPERIENCE_SEO["zip-line"];
+export const metadata = pageMetadata(seo.title, seo.description, seo.path);
 export default function Page() { return <ExperienceDetail slug="zip-line" />; }

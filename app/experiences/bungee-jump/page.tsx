@@ -1,4 +1,6 @@
 import ExperienceDetail from "@/components/ui/ExperienceDetail";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("Bungee Jump","Learn about a Victoria Falls Bridge bungee experience and what to check before booking.","/experiences/bungee-jump");
+import { EXPERIENCE_SEO } from "@/lib/seo-config";
+const seo = EXPERIENCE_SEO["bungee-jump"];
+export const metadata = pageMetadata(seo.title, seo.description, seo.path);
 export default function Page() { return <ExperienceDetail slug="bungee-jump" />; }

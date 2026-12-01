@@ -35,7 +35,7 @@ function ExperienceBookingCTA({ experience: e }: { experience: Experience }) {
     <h3>What happens after your request?</h3>
     <ol className="experience-booking-steps">{e.bookingNotes.map(note => <li key={note}>{note}</li>)}</ol>
     <div className="actions"><Button href={experienceEnquiryHref(e)}>Check Experience Availability</Button><AddToTrip kind="experience" id={e.slug}/></div>
-    <div className="actions">{whatsapp && <a className="text-link" href={whatsapp}>Ask Mzilikazi on WhatsApp</a>}<TextLink href="/apartments">Explore the accommodation</TextLink></div>
+    <div className="actions">{whatsapp && <a className="text-link" href={whatsapp}>Ask Mzilikazi on WhatsApp</a>}<TextLink href="/apartments">Explore the accommodation</TextLink><TextLink href="/offers">View accommodation specials</TextLink></div>
   </section>;
 }
 
@@ -95,7 +95,7 @@ export default function ExperienceDetail({ slug }: { slug: string }) {
         </div>
         <aside className="experience-planning-note"><Eyebrow>Your Victoria Falls base</Eyebrow><h2>A day out. Your own space to return to.</h2>
           <p>Start with the apartment that suits your group, then leave room for the experiences you enjoy. Mzilikazi is your accommodation base; activities are arranged separately.</p>
-          <TextLink href="/apartments">Explore the stay</TextLink><TextLink href="/experiences">Compare experiences</TextLink>
+          <TextLink href="/apartments">Explore the stay</TextLink><TextLink href="/offers">View accommodation specials</TextLink><TextLink href="/transfers">Arrange local transfers</TextLink><TextLink href="/experiences">Compare experiences</TextLink>
         </aside>
       </div>
     </Container></section>

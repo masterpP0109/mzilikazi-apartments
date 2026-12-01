@@ -4,13 +4,14 @@ import DayBuilder from "@/components/trip/DayBuilder";
 import Itineraries from "@/components/trip/Itineraries";
 
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo-config";
 import WhereToStay from "@/components/ui/WhereToStay";
 import MoreExperiences from "@/components/ui/MoreExperiences";
 import FinalCTA from "@/components/home/FinalCTA";
 export const metadata = pageMetadata(
-  "Victoria Falls experiences",
-  "Find inspiration for your Victoria Falls visit, from the Falls to wildlife and local culture.",
-  "/experiences",
+  PAGE_SEO.experiences.title,
+  PAGE_SEO.experiences.description,
+  PAGE_SEO.experiences.path,
 );
 export default function ExperiencesPage() {
   const heroImage = {
@@ -24,7 +25,7 @@ export default function ExperiencesPage() {
     <>
       <PageIntro
         eyebrow="Beyond your stay · Victoria Falls"
-        title="Discover what you can experience in Victoria Falls"
+        title="Things to Do in Victoria Falls"
         media={heroImage}
         mediaRatio="wide"
       >

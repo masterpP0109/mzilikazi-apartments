@@ -1,23 +1,24 @@
 import { PageIntro, Container, Eyebrow, TextLink } from "./Editorial";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { propertyPhotos } from "@/lib/property";
+import { NIGHTLY_RATE_LABEL } from "@/lib/constants";
 export default function StayAudience({ kind }: { kind: "family" | "work" }) {
   const family = kind === "family";
   return (
     <>
       <PageIntro
-        eyebrow={family ? "Families & groups" : "Work & longer stays"}
+        eyebrow={family ? "Families & groups" : "Corporate & extended stays"}
         title={
           family
-            ? "Good days, better together."
-            : "A calmer base for a busy visit."
+            ? "Family & Group Accommodation in Victoria Falls"
+            : "Corporate & Extended-Stay Apartments in Victoria Falls"
         }
         media={family ? propertyPhotos.familyLiving : propertyPhotos.loungeCorner}
       >
         <p>
           {family
-            ? "Bring your people. Make time for Victoria Falls, and for each other."
-            : "Make room for your visit, whether you are here for meetings, a conference or a longer stay."}
+            ? `Private two-bedroom self-catering suites for up to four guests at ${NIGHTLY_RATE_LABEL} per night — giving families and friends room to relax together.`
+            : `Furnished two-bedroom apartments at ${NIGHTLY_RATE_LABEL} per night with Wi-Fi, full kitchens, washing machines, and cleaner service for business travel and weekly stays.`}
         </p>
       </PageIntro>
       <section className="section">
@@ -26,7 +27,9 @@ export default function StayAudience({ kind }: { kind: "family" | "work" }) {
             <div>
               <Eyebrow>A stay that fits</Eyebrow>
               <h2>
-                {family ? "Tell us who is coming." : "Tell us what you need."}
+                {family
+                  ? "Two-bedroom holiday apartments for families and groups."
+                  : "Short-term furnished apartments for work and weekly stays."}
               </h2>
               <p style={{ marginTop: 24 }}>
                 {family
@@ -44,6 +47,8 @@ export default function StayAudience({ kind }: { kind: "family" | "work" }) {
                 <TextLink href="/apartments#compare">
                   Compare accommodation
                 </TextLink>
+                <TextLink href="/offers">View specials &amp; extended stays</TextLink>
+                <TextLink href="/transfers">Airport transfers</TextLink>
               </div>
             </div>
             <EnquiryForm

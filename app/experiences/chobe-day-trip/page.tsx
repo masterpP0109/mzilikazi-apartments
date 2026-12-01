@@ -1,10 +1,8 @@
 import ExperienceDetail from "@/components/ui/ExperienceDetail";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata(
-  "Chobe day trip",
-  "Explore ideas for your Victoria Falls visit and ask about current options.",
-  "/experiences/chobe-day-trip",
-);
+import { EXPERIENCE_SEO } from "@/lib/seo-config";
+const seo = EXPERIENCE_SEO["chobe-day-trip"];
+export const metadata = pageMetadata(seo.title, seo.description, seo.path);
 export default function Page() {
   return <ExperienceDetail slug="chobe-day-trip" />;
 }

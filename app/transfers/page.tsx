@@ -2,12 +2,13 @@ import Link from "next/link";
 import { Container, Eyebrow, ImageFrame, PageIntro, TextLink } from "@/components/ui/Editorial";
 import { transferMedia, transferRoutes, fleetFeatures, transferFaqs } from "@/lib/transfers";
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo-config";
 import FinalCTA from "@/components/home/FinalCTA";
 
 export const metadata = pageMetadata(
-  "Victoria Falls Airport & Local Transfers",
-  "Airport transfers, Victoria Falls town shuttles, and Kazungula Chobe day-trip connections arranged for Mzilikazi Apartments guests.",
-  "/transfers",
+  PAGE_SEO.transfers.title,
+  PAGE_SEO.transfers.description,
+  PAGE_SEO.transfers.path,
 );
 
 export default function TransfersPage() {
@@ -15,7 +16,7 @@ export default function TransfersPage() {
     <>
       <PageIntro
         eyebrow="Victoria Falls · Guest Transport"
-        title="Airport pickups, day trips and local transfers."
+        title="Victoria Falls Airport Transfers & Local Transport"
         media={transferMedia.fleetExterior}
         actions={
           <div className="actions">
@@ -190,6 +191,7 @@ export default function TransfersPage() {
               Request a Transfer
             </Link>
             <TextLink href="/apartments">Explore Apartments</TextLink>
+            <TextLink href="/offers">Stay &amp; Transfer Packages</TextLink>
           </div>
         </Container>
       </section>

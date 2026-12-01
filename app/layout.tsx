@@ -6,7 +6,16 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingStayCTA from "@/components/layout/FloatingStayCTA";
-import { SITE_NAME, SITE_URL, SITE_TAGLINE, SITE_OG_IMAGE } from "@/lib/constants";
+import {
+  SITE_NAME,
+  SITE_URL,
+  SITE_TAGLINE,
+  SITE_OG_IMAGE,
+  NIGHTLY_RATE_LABEL,
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+} from "@/lib/constants";
+import { publishedAccommodations } from "@/lib/property";
 const newsreader = Newsreader({
   subsets: ["latin"],
   weight: ["400"],
@@ -64,8 +73,52 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
   logo: new URL(SITE_OG_IMAGE.src, SITE_URL).href,
+  image: new URL(SITE_OG_IMAGE.src, SITE_URL).href,
   name: SITE_NAME,
+  description:
+    "Private two-bedroom self-catering apartments in Victoria Falls, Zimbabwe for families, couples, and small groups of up to four guests.",
   url: SITE_URL,
+  priceRange: `${NIGHTLY_RATE_LABEL} per night`,
+  currenciesAccepted: "USD",
+  paymentAccepted: "Mastercard, EcoCash, Cash",
+  checkinTime: "14:00",
+  checkoutTime: "11:00",
+  numberOfRooms: publishedAccommodations.length,
+  email: CONTACT_EMAIL,
+  ...(CONTACT_PHONE ? { telephone: CONTACT_PHONE } : {}),
+  amenityFeature: [
+    { "@type": "LocationFeatureSpecification", name: "Wi-Fi", value: true },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Air conditioning",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Self-catering kitchen",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Washing machine",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "On-site parking",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Electric fence and dura wall security",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Cleaner provided",
+      value: true,
+    },
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Victoria Falls",

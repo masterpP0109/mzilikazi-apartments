@@ -1,4 +1,6 @@
 import ExperienceDetail from "@/components/ui/ExperienceDetail";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("Game Drive","Explore guided wildlife viewing and how to plan a game drive.","/experiences/game-drive");
+import { EXPERIENCE_SEO } from "@/lib/seo-config";
+const seo = EXPERIENCE_SEO["game-drive"];
+export const metadata = pageMetadata(seo.title, seo.description, seo.path);
 export default function Page() { return <ExperienceDetail slug="game-drive" />; }

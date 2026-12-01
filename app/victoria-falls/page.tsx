@@ -9,17 +9,18 @@ import {
 import { propertyMedia } from "@/lib/property";
 import Experience from "@/components/home/Experience";
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo-config";
 export const metadata = pageMetadata(
-  "Victoria Falls, Zimbabwe",
-  "Make Victoria Falls the experience and Mzilikazi your base. Explore ideas and plan your stay.",
-  "/victoria-falls",
+  PAGE_SEO.victoriaFalls.title,
+  PAGE_SEO.victoriaFalls.description,
+  PAGE_SEO.victoriaFalls.path,
 );
 export default function VictoriaFallsPage() {
   return (
     <>
       <PageIntro
         eyebrow="Victoria Falls · Zimbabwe"
-        title="Come for the wonder. Stay for a while."
+        title="Victoria Falls Travel Guide"
         media={propertyMedia.destination}
       >
         <p>

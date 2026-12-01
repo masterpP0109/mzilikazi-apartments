@@ -2,11 +2,12 @@ import { Container, Eyebrow, PageIntro, TextLink } from "@/components/ui/Editori
 import ReviewForm from "@/components/forms/ReviewForm";
 import { propertyPhotos } from "@/lib/property";
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo-config";
 
 export const metadata = pageMetadata(
-  "Leave a Guest Review",
-  "Share your feedback and experience staying at Mzilikazi Apartments in Victoria Falls, Zimbabwe.",
-  "/reviews/new",
+  PAGE_SEO.reviewsNew.title,
+  PAGE_SEO.reviewsNew.description,
+  PAGE_SEO.reviewsNew.path,
 );
 
 export default function LeaveReviewPage() {

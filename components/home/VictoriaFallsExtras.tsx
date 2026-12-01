@@ -17,7 +17,9 @@ export default function VictoriaFallsExtras() {
             <div className="section-heading">
               <div>
                 <Eyebrow>Make the most of Victoria Falls</Eyebrow>
-                <h2 id="vf-extras-title">Transfers and local experiences.</h2>
+                <h2 id="vf-extras-title">
+                  Experience the Best of Victoria Falls
+                </h2>
               </div>
               <TextLink href="/plan">Plan Your Stay</TextLink>
             </div>

@@ -1,6 +1,10 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
-import { accommodations, isPublicMedia } from "@/lib/property";
+import {
+  accommodations,
+  publishedAccommodations,
+  isPublicMedia,
+} from "@/lib/property";
 import { Container, ImageFrame, PageIntro, TextLink } from "@/components/ui/Editorial";
 import ApartmentComparison from "@/components/ui/ApartmentComparison";
 import ApartmentGallery from "@/components/ui/ApartmentGallery";
@@ -10,10 +14,21 @@ import { AddToTrip } from "@/components/trip/TripProvider";
 import Location from "@/components/home/Location";
 import Proof from "@/components/home/Proof";
 import { pageMetadata } from "@/lib/seo";
-import { whatsappUrl, SITE_NAME, SITE_URL, NIGHTLY_RATE_LABEL } from "@/lib/constants";
+import { SUITE_SEO } from "@/lib/seo-config";
+import {
+  whatsappUrl,
+  SITE_NAME,
+  SITE_URL,
+  NIGHTLY_RATE_LABEL,
+  NIGHTLY_RATE_USD,
+} from "@/lib/constants";
 
 const find = (slug: string) =>
   accommodations.find((a) => a.slug === slug || a.aliases.includes(slug));
+
+export function generateStaticParams() {
+  return publishedAccommodations.map((a) => ({ slug: a.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -23,15 +38,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const a = find(slug);
   const isCanonical = a?.slug === slug;
+  const suiteSeo = a ? SUITE_SEO[a.slug] : undefined;
   return a
     ? {
         ...pageMetadata(
-          a.confirmed && a.name
-            ? `${a.name} — 2-Bedroom Suite in Victoria Falls`
-            : "Accommodation enquiry",
-          a.confirmed && a.description
-            ? `${a.description} ${NIGHTLY_RATE_LABEL} per night for up to 4 guests.`
-            : "Ask about accommodation options and current availability for your Victoria Falls stay.",
+          suiteSeo?.title ??
+            (a.confirmed && a.name
+              ? `${a.name} — 2-Bedroom Suite in Victoria Falls`
+              : "Accommodation enquiry"),
+          suiteSeo?.description ??
+            (a.confirmed && a.description
+              ? `${a.description} ${NIGHTLY_RATE_LABEL} per night for up to 4 guests.`
+              : "Ask about accommodation options and current availability for your Victoria Falls stay."),
           `/apartments/${a.slug}`,
         ),
         ...(!a.confirmed || !isCanonical
@@ -108,6 +126,21 @@ export default async function ApartmentPage({
               image: a.gallery
                 .filter((m) => isPublicMedia(m) && m.kind === "property")
                 .map((m) => m.src),
+              ...(a.included.length > 0
+                ? {
+                    amenityFeature: a.included.map((name) => ({
+                      "@type": "LocationFeatureSpecification",
+                      name,
+                      value: true,
+                    })),
+                  }
+                : {}),
+              offers: {
+                "@type": "Offer",
+                price: NIGHTLY_RATE_USD,
+                priceCurrency: "USD",
+                url: SITE_URL + "/apartments/" + a.slug,
+              },
               containedInPlace: {
                 "@type": "LodgingBusiness",
                 name: SITE_NAME,
@@ -216,6 +249,8 @@ export default async function ApartmentPage({
 
               <div className="actions">
                 <TextLink href="/apartments">View all suites</TextLink>
+                <TextLink href="/offers">View accommodation specials</TextLink>
+                <TextLink href="/transfers">Airport &amp; local transfers</TextLink>
                 {whatsapp && (
                   <a
                     className="text-link"

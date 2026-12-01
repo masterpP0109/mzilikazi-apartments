@@ -20,7 +20,9 @@ export default function ApartmentsPreview() {
           <div className="section-heading">
             <div>
               <Eyebrow>Two-bedroom self-catering apartments</Eyebrow>
-              <h2 id="choose-your-space-title">Choose your apartment.</h2>
+              <h2 id="choose-your-space-title">
+                Discover Our Victoria Falls Holiday Apartments
+              </h2>
             </div>
             <TextLink href="/apartments">Explore Apartments</TextLink>
           </div>
@@ -47,6 +49,7 @@ export default function ApartmentsPreview() {
         )}
         <div className="actions" style={{ marginTop: 24 }}>
           <TextLink href="/apartments#compare">Compare apartments</TextLink>
+          <TextLink href="/offers">View accommodation specials</TextLink>
           <TextLink href="/plan">Help Me Choose an Apartment</TextLink>
         </div>
       </Container>

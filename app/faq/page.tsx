@@ -1,25 +1,30 @@
 import FAQ from "@/components/home/FAQ";
 import FinalCTA from "@/components/home/FinalCTA";
-import { PageIntro } from "@/components/ui/Editorial";
+import { PageIntro, TextLink } from "@/components/ui/Editorial";
 import { propertyPhotos } from "@/lib/property";
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo-config";
 export const metadata = pageMetadata(
-  "Frequently asked questions",
-  "Practical answers about enquiries, rates and planning your Victoria Falls stay.",
-  "/faq",
+  PAGE_SEO.faq.title,
+  PAGE_SEO.faq.description,
+  PAGE_SEO.faq.path,
 );
 export default function FAQPage() {
   return (
     <>
       <PageIntro
         eyebrow="Good to know"
-        title="Before you arrive."
+        title="Victoria Falls Self-Catering Apartment FAQs"
         media={propertyPhotos.lounge}
       >
         <p>
           Practical answers about arrival, check-in, self-catering facilities,
           rates and planning your time in Victoria Falls.
         </p>
+        <div className="actions" style={{ marginTop: 18 }}>
+          <TextLink href="/apartments">Compare our three apartments</TextLink>
+          <TextLink href="/offers">View accommodation specials</TextLink>
+        </div>
       </PageIntro>
       <FAQ />
       <FinalCTA />

@@ -3,10 +3,11 @@ import TripPlanner from "@/components/trip/TripPlanner";
 import DayBuilder from "@/components/trip/DayBuilder";
 import Itineraries from "@/components/trip/Itineraries";
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo-config";
 export const metadata = pageMetadata(
-  "Plan your Victoria Falls trip",
-  "Build a simple plan around your travellers, dates and interests. Save ideas and send one enquiry.",
-  "/plan",
+  PAGE_SEO.plan.title,
+  PAGE_SEO.plan.description,
+  PAGE_SEO.plan.path,
 );
 export default async function PlanPage({
   searchParams,

@@ -1,6 +1,6 @@
 import WhereToStay from "@/components/ui/WhereToStay";
 import ApartmentComparison from "@/components/ui/ApartmentComparison";
-import { Container, PageIntro } from "@/components/ui/Editorial";
+import { Container, PageIntro, TextLink } from "@/components/ui/Editorial";
 import {
   publishedAccommodations,
   accommodationPreviews,
@@ -12,12 +12,13 @@ import {
 } from "@/components/ui/AccommodationCard";
 import FinalCTA from "@/components/home/FinalCTA";
 import { pageMetadata } from "@/lib/seo";
+import { PAGE_SEO } from "@/lib/seo-config";
 import { NIGHTLY_RATE_LABEL } from "@/lib/constants";
 
 export const metadata = pageMetadata(
-  "Two-Bedroom Self-Catering Apartments in Victoria Falls",
-  `Explore three spacious two-bedroom self-catering apartments in Victoria Falls at ${NIGHTLY_RATE_LABEL} per night for up to four guests. Compare sleeping setups, bathrooms, and amenities.`,
-  "/apartments",
+  PAGE_SEO.apartments.title,
+  PAGE_SEO.apartments.description,
+  PAGE_SEO.apartments.path,
 );
 
 export default function ApartmentsPage() {
@@ -25,15 +26,21 @@ export default function ApartmentsPage() {
     <>
       <PageIntro
         eyebrow="Stay with us · Victoria Falls"
-        title="Two-bedroom self-catering apartments."
+        title="Victoria Falls Holiday Apartments"
         media={propertyPhotos.exteriorVeranda}
         mediaRatio="wide"
       >
         <p>
-          Three two-bedroom apartments sleeping up to four guests each — with
-          self-catering kitchens, air conditioning, Wi-Fi, and on-site parking
-          at {NIGHTLY_RATE_LABEL} per night.
+          Three private two-bedroom self-catering apartments sleeping up to four
+          guests each — with full kitchens, air conditioning, Wi-Fi, and
+          on-site parking at {NIGHTLY_RATE_LABEL} per night.
         </p>
+        <div className="actions" style={{ marginTop: 18 }}>
+          <TextLink href="/offers">View accommodation specials</TextLink>
+          <TextLink href="/family-group-accommodation-victoria-falls">
+            Family &amp; group stays
+          </TextLink>
+        </div>
       </PageIntro>
       <section
         id="rooms"
